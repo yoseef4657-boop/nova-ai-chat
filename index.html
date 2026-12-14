@@ -75,11 +75,14 @@
           <button class="icon-button menu-button" id="menuButton" aria-label="فتح القائمة">
             <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
-          <div class="model-select">
+          <button class="model-select" id="modeToggle" type="button" aria-pressed="false" title="التبديل بين NOVA الأصلية والنسخة الشخصية">
             <span class="status-dot"></span>
-            <span>Gemini 2.5 Flash</span>
+            <span id="modeLabel">NOVA الأصلية</span>
             <svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg>
-          </div>
+          </button>
+          <button class="icon-button agent-settings-button" id="agentSettingsButton" aria-label="قواعد وملفات النسخة الشخصية" title="قواعد وملفات النسخة الشخصية">
+            <svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></svg>
+          </button>
           <button class="icon-button api-key-button" id="apiKeyButton" aria-label="إعداد مفتاح Gemini" title="إعداد مفتاح Gemini">
             <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l3 3M13 10l3 3"/></svg>
           </button>
@@ -128,11 +131,14 @@
             <textarea id="messageInput" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك"></textarea>
             <div class="composer-actions">
               <div class="left-actions">
-                <button type="button" class="composer-button" aria-label="إرفاق ملف">
+                <button type="button" class="composer-button" id="knowledgeShortcut" aria-label="إعداد ملفات النسخة الشخصية" title="إضافة ملفات معرفة للنسخة الشخصية">
                   <svg viewBox="0 0 24 24"><path d="m21 11-8.4 8.4a6 6 0 0 1-8.5-8.5L14 1.1a4 4 0 0 1 5.7 5.7l-10 10a2 2 0 1 1-2.8-2.8l9.2-9.2"/></svg>
                 </button>
-                <button type="button" class="composer-button" aria-label="تصفح الويب">
+                <button type="button" class="composer-button toggle-button" id="webSearchToggle" aria-label="تفعيل البحث في الإنترنت" aria-pressed="false" title="البحث في الإنترنت">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                </button>
+                <button type="button" class="composer-button toggle-button code-toggle" id="codeToggle" aria-label="تفعيل وضع إنشاء التطبيقات" aria-pressed="false" title="وضع إنشاء التطبيقات">
+                  <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-12-2 16"/></svg>
                 </button>
               </div>
               <button type="submit" class="send-button" id="sendButton" aria-label="إرسال">
@@ -160,6 +166,34 @@
         </div>
         <p class="key-dialog-status" id="keyDialogStatus" role="status"></p>
       </form>
+    </dialog>
+    <dialog class="key-dialog agent-dialog" id="agentDialog" aria-labelledby="agentDialogTitle">
+      <form class="key-dialog-card agent-dialog-card" id="agentForm">
+        <button type="button" class="icon-button dialog-close" id="closeAgentDialog" aria-label="إغلاق">×</button>
+        <div class="key-dialog-mark">✦</div>
+        <h2 id="agentDialogTitle">النسخة الشخصية · NOVA 2</h2>
+        <p>أضف قواعدك وملفاتك المرجعية. تُحفظ في هذا المتصفح وتُرسل إلى Gemini مع أسئلتك عند استخدام النسخة الشخصية.</p>
+        <label for="personalRules">القواعد والتعليمات</label>
+        <textarea id="personalRules" rows="5" maxlength="8000" placeholder="مثال: أجب باختصار، واستخدم العربية، وركّز على مشروعي..."></textarea>
+        <label for="knowledgeFiles">ملفات مرجعية نصية</label>
+        <input id="knowledgeFiles" type="file" multiple accept=".txt,.md,.csv,.json,.html,.css,.js,.ts,.py,.yaml,.yml,text/*" />
+        <div id="knowledgeList" class="knowledge-list"></div>
+        <small class="key-security-note">يمكن رفع ملفات نصية حتى 512 كيلوبايت إجمالًا. لا تُرفع إلى GitHub؛ لكنها تُرسل إلى Google مع طلبات النسخة الشخصية.</small>
+        <div class="key-dialog-actions">
+          <button type="submit" class="save-key-button">حفظ إعدادات النسخة</button>
+          <button type="button" class="remove-key-button" id="clearKnowledge">حذف كل الملفات</button>
+        </div>
+        <p class="key-dialog-status" id="agentDialogStatus" role="status"></p>
+      </form>
+    </dialog>
+    <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
+      <div class="preview-card">
+        <div class="preview-header">
+          <h2 id="previewTitle">معاينة التطبيق</h2>
+          <button type="button" class="icon-button" id="closePreview" aria-label="إغلاق المعاينة">×</button>
+        </div>
+        <iframe id="appPreview" title="معاينة التطبيق المولّد" sandbox="allow-scripts"></iframe>
+      </div>
     </dialog>
     <script src="./script.js"></script>
   </body>
