@@ -77,9 +77,12 @@
           </button>
           <div class="model-select">
             <span class="status-dot"></span>
-            <span>NOVA 2.0</span>
+            <span>Gemini 2.5 Flash</span>
             <svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg>
           </div>
+          <button class="icon-button api-key-button" id="apiKeyButton" aria-label="إعداد مفتاح Gemini" title="إعداد مفتاح Gemini">
+            <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l3 3M13 10l3 3"/></svg>
+          </button>
           <button class="icon-button share-button" aria-label="مشاركة المحادثة">
             <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
           </button>
@@ -141,6 +144,23 @@
         </div>
       </main>
     </div>
+    <dialog class="key-dialog" id="keyDialog" aria-labelledby="keyDialogTitle">
+      <form class="key-dialog-card" id="keyForm">
+        <button type="button" class="icon-button dialog-close" id="closeKeyDialog" aria-label="إغلاق">×</button>
+        <div class="key-dialog-mark">✦</div>
+        <h2 id="keyDialogTitle">اربط Gemini</h2>
+        <p>أدخل مفتاح Gemini API من Google AI Studio لتفعيل الردود الذكية.</p>
+        <label for="apiKeyInput">مفتاح API</label>
+        <input id="apiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIza..." required />
+        <small class="key-security-note">يُحفظ المفتاح في هذا المتصفح فقط، ويُرسل مباشرة إلى Google مع طلباتك. لا تضع مفتاحًا سريًا في مستودع عام.</small>
+        <a class="get-key-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">الحصول على مفتاح من Google AI Studio ↗</a>
+        <div class="key-dialog-actions">
+          <button type="submit" class="save-key-button">حفظ المفتاح</button>
+          <button type="button" class="remove-key-button" id="removeApiKey">حذف المفتاح المحفوظ</button>
+        </div>
+        <p class="key-dialog-status" id="keyDialogStatus" role="status"></p>
+      </form>
+    </dialog>
     <script src="./script.js"></script>
   </body>
 </html>
